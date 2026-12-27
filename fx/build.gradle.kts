@@ -8,9 +8,17 @@ base {
     archivesName = "gusset-fx"
 }
 
+val fxClassifier: String = run {
+    val os = System.getProperty("os.name").lowercase()
+    when {
+        os.contains("win") -> "win"
+        os.contains("mac") || os.contains("darwin") -> "mac"
+        else -> "linux"
+    }
+}
+
 dependencies {
     api(project(":core"))
-    // fx exposes JavaFX types in its public API (Property, ButtonBase,
-    // Labeled, Node) — therefore api, not implementation.
-    api(libs.javafx.controls)
+    api(libs.javafx.base)
+    runtimeOnly(variantOf(libs.javafx.graphics) { classifier(fxClassifier) })
 }
