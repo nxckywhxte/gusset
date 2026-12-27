@@ -8,6 +8,7 @@ errorprone-plugin = "5.2.0"
 versions-plugin = "0.67.0"
 javafxGradlePlugin = "0.1.0"
 gjf = "2.0.0"
+jspecify = "1.0.1"
 
 [libraries]
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
@@ -17,6 +18,7 @@ nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
 javafx-base = { module = "org.openjfx:javafx-base", version.ref = "javafx" }
 javafx-graphics = { module = "org.openjfx:javafx-graphics", version.ref = "javafx" }
 javafx-controls = { module = "org.openjfx:javafx-controls", version.ref = "javafx" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 
 [plugins]
 errorprone = { id = "net.ltgt.errorprone", version.ref = "errorprone-plugin" }

@@ -7,3 +7,7 @@ plugins {
 base {
     archivesName = "gusset-core"
 }
+
+dependencies {
+    api(libs.jspecify)
+}

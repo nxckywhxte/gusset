@@ -2,6 +2,7 @@ package io.gusset.buildlogic
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.tasks.javadoc.Javadoc
@@ -10,6 +11,7 @@ import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.withType
 
 /**
@@ -29,7 +31,6 @@ class JvmConventionPlugin : Plugin<Project> {
 
         tasks.withType<JavaCompile>().configureEach {
             options.encoding = "UTF-8"
-            options.isIncremental = true
             options.compilerArgs.addAll(listOf("-parameters", "-Xlint:all"))
         }
 
@@ -40,6 +41,12 @@ class JvmConventionPlugin : Plugin<Project> {
         tasks.withType<Test>().configureEach {
             useJUnitPlatform()
             maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+        }
+
+        dependencies {
+            val libs = rootProject.extensions.getByType<VersionCatalogsExtension>().named("libs")
+            "testImplementation"(libs.findLibrary("junit-jupiter").get())
+            "testRuntimeOnly"(libs.findLibrary("junit-platform-launcher").get())
         }
     }
 }
