@@ -1,0 +1,7 @@
+[versions]
+spotless = "8.12.0"
+errorprone-plugin = "5.2.0"
+
+[libraries]
+spotless-gradlePlugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
+errorprone-gradlePlugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-plugin" }
